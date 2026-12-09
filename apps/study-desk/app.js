@@ -127,12 +127,13 @@ function groupedLessons(){
  const groups=new Map();
  function add(track,title,id,button){
    if(!groups.has(track)) groups.set(track,[]);
-   groups.get(track).push(`<div class="row lesson-row"><strong>${esc(title)}</strong>${statusBadge(id)}${button}</div>`);
+   groups.get(track).push(`<div class="row lesson-row"><strong>${esc(title)}</strong>${id ? statusBadge(id) : ''}${button}</div>`);
  }
  for(const [index,lesson] of standaloneLessons()){
    add(lesson.track,lesson.title,'unit-'+index,btn('Open lesson','open-'+index));
  }
  add('AWS','AWS Exam Prep','aws','<button data-view="clf">Open course</button>');
+ add('Financial Development','2027 Personal Financial Development Plan',null,'<a href="finance.html">Open plan</a>');
  for(const item of s.customLessons){
    add(item.track,item.title,item.id,btn('Open lesson','custom-'+item.id));
  }
