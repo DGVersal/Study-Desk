@@ -7,17 +7,19 @@
 </head>
 <body>
 <aside><a class="brand" href="index.html#home"><img src="study-desk-mark.png" alt="" width="38" height="38"> Study Desk</a>
-<nav aria-label="Financial development"><a href="index.html#home">Home</a><a href="index.html#learning-path">My Path</a><a href="#week">My week</a><a href="#plan">My plan</a><a href="#log">Session journal</a></nav>
+<nav aria-label="Financial development"><a href="index.html#home">Home</a><a href="index.html#learning-path">My Path</a><a href="#week">My week</a><a href="#books">Reading curriculum</a><a href="#plan">My plan</a><a href="#log">Session journal</a></nav>
 <footer><strong>DG</strong><span>Datrion Griffin<small>Personal workspace</small></span></footer></aside>
 <main><header><span>Study Desk / Financial Development</span><a href="index.html#home">Back to Home</a></header>
 <h1>Financial Development</h1>
 <section class="hero"><div><small>2027 PERSONAL FINANCIAL DEVELOPMENT PLAN</small><h2>The Year of Financial Discipline and Stability</h2></div></section>
 <section id="week"><h2>My week</h2><p class="note">8:00–8:30 AM Central · 90 minutes a week</p>
 <div class="sessions">
-<article class="card"><small>MONDAY</small><h3>Read and reflect</h3><p>Study one chapter and choose one idea to try.</p><a href="#log" data-session="Reading and reflection">Log reading</a></article>
+<article class="card"><small>MONDAY</small><h3>Read and reflect</h3><p>Study one chapter and choose one idea to try.</p><a href="#books">Open reading curriculum</a> · <a href="#log" data-session="Reading and reflection">Log reading</a></article>
 <article class="card"><small>WEDNESDAY</small><h3>Financial literacy</h3><p><a href="https://www.khanacademy.org/college-careers-more/financial-literacy">Khan Academy Financial Literacy</a></p><a href="#log" data-session="Coursework">Log coursework</a></article>
 <article class="card"><small>FRIDAY</small><h3>Review the week</h3><p>Review obligations, reserves, and one priority for next week.</p><a href="#log" data-session="Weekly check-in">Log check-in</a></article>
 </div></section>
+<section id="books"><h2>Reading curriculum</h2><p class="note">On Mondays, read one chapter at a time in the order below. On Wednesdays, pair your reading with <a href="https://www.khanacademy.org/college-careers-more/financial-literacy">Khan Academy Financial Literacy</a>.</p>
+<ol class="financial-books"><li><details data-book="money-psychology"><summary>Book 1 · The Psychology of Money</summary><p>Morgan Housel · Money decisions, patience, and personal definitions of success.</p></details></li><li><details data-book="atomic-habits"><summary>Book 2 · Atomic Habits</summary><p>James Clear · Small habits and systems that support financial discipline.</p></details></li><li><details data-book="rich"><summary>Book 3 · I Will Teach You to Be Rich</summary><p>Ramit Sethi · Banking, intentional spending, and saving systems.</p></details></li><li><details data-book="financial-diet"><summary>Book 4 · The Financial Diet</summary><p>Chelsea Fagan · Everyday spending decisions and financial balance.</p></details></li></ol><a href="#log" data-session="Reading and reflection">Reflect on this chapter</a></section>
 <section id="plan"><h2>My plan</h2><div id="chapters"><p>Loading your plan…</p></div>
 <label id="load" hidden>Open your plan from a text or Markdown file<input type="file" accept=".txt,.md,text/plain,text/markdown"></label></section>
 <section id="log"><h2>Session journal</h2><div class="grid"><form class="card" id="entry"><label>Session<select name="session"><option>Reading and reflection</option><option>Coursework</option><option>Weekly check-in</option></select></label><label>Date<input name="date" type="date" required></label><label id="prompt" for="reflection">What idea from this chapter connects to your experience?</label><textarea name="reflection" id="reflection" required></textarea><label>One action to take<input name="action"></label><button class="primary">Save session</button><p id="status" role="status"></p></form>

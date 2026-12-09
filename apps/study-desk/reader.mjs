@@ -19,7 +19,14 @@ function readingRange(chapter) {
     title: appendix ? 'Appendix B' : 'Chapter ' + (i + 1)
   };
 }
-const range = readingRange(params.get('chapter'));
+const book = params.get('book');
+const bookTitles = new Map([
+  ['money-psychology','The Psychology of Money'],
+  ['atomic-habits','Atomic Habits'],
+  ['rich','I Will Teach You to Be Rich'],
+  ['financial-diet','The Financial Diet']
+]);
+let range = readingRange(params.get('chapter'));
 let zoomPercent = 100;
 function setZoom(percent) {
   zoomPercent = Math.max(50, Math.min(200, percent));
@@ -58,6 +65,9 @@ async function show(number, resetPosition = true) {
     canvas.style.display = textView ? 'none' : 'block';
     el('text').hidden = !textView;
     message.textContent = '';
+    if (book) {
+      try { localStorage.setItem('finance-page-' + book, String(pageNumber)); } catch {}
+    }
     if (resetPosition) el('pages').scrollTo(0,0);
   } catch (err) {
     if (current === revision) fallback();
@@ -67,10 +77,16 @@ function fallback() {
   message.textContent = 'Unable to display this reading. Close the reader and reopen it from the study section.';
 }
 try {
-  if (!range) throw new Error('Unknown reading');
+  if (book ? !bookTitles.has(book) : !range) throw new Error('Unknown reading');
   const lib = await import('./vendor/pdfjs/pdf.min.mjs');
   lib.GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.mjs';
-  pdf = await lib.getDocument({url:'reading/clf-c02.pdf',standardFontDataUrl:'./vendor/pdfjs/standard_fonts/',isEvalSupported:false}).promise;
+  pdf = await lib.getDocument({url:book ? 'reading/' + book + '.pdf' : 'reading/clf-c02.pdf',standardFontDataUrl:'./vendor/pdfjs/standard_fonts/',isEvalSupported:false}).promise;
+  let initialPage = params.get('page');
+  if (book) {
+    document.title = bookTitles.get(book);
+    range = {first:1, last:pdf.numPages, offset:0, title:document.title};
+    try { initialPage = localStorage.getItem('finance-page-' + book); } catch {}
+  }
   const preferredZoom = Number(params.get('zoom'));
   setZoom([50,75,100,125,150,175,200].includes(preferredZoom) ? preferredZoom : 100);
   function changeZoom(delta) {
@@ -92,5 +108,5 @@ try {
     el('mode').textContent = textView ? 'Page view' : 'Text view';
     show(pageNumber);
   };
-  await show(params.get('page'));
+  await show(initialPage);
 } catch { fallback(); }

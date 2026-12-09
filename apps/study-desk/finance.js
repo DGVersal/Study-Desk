@@ -113,3 +113,17 @@ entry.onsubmit = event => {
 window.addEventListener('storage', event => { if (event.key === sessionKey) renderHistory(); });
 loadPlan();
 renderHistory();
+
+for (const panel of document.querySelectorAll('[data-book]')) {
+  panel.addEventListener('toggle', () => {
+    if (!panel.open) return;
+    for (const other of document.querySelectorAll('[data-book][open]')) {
+      if (other !== panel) other.open = false;
+    }
+    if (panel.querySelector('iframe')) return;
+    const frame = document.createElement('iframe');
+    frame.title = panel.querySelector('summary').textContent;
+    frame.src = 'reader.html?book=' + encodeURIComponent(panel.dataset.book);
+    panel.append(frame);
+  });
+}
