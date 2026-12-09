@@ -1,0 +1,13 @@
+main>section:not(.hero){margin-top:2rem;scroll-margin-top:1rem}
+.sessions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sessions h3{margin-top:.4rem}
+#chapters details{background:white;border:1px solid #d7ddec;border-radius:10px;padding:.85rem 1rem;margin:.6rem 0}
+#chapters details[open]>summary{color:#234998;margin-bottom:1rem}
+#chapters h3,#chapters h4{margin:1.1rem 0 .45rem}
+#chapters p{margin:.6rem 0;max-width:77ch}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:.65rem 0}
+td,th{text-align:left;padding:.4rem .7rem;border-bottom:1px solid #d7ddec}
+#history article{margin:.7rem 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#log textarea{margin-bottom:.5rem}
+@media(max-width:850px){.sessions{grid-template-columns:1fr}}
