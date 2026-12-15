@@ -21,6 +21,7 @@ function readingRange(chapter) {
 }
 const book = params.get('book');
 const bookTitles = new Map([
+  ['roadmap','Certification Roadmap'],
   ['money-psychology','The Psychology of Money'],
   ['atomic-habits','Atomic Habits'],
   ['rich','I Will Teach You to Be Rich'],
