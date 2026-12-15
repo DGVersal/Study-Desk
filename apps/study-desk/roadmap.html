@@ -30,14 +30,15 @@ iframe{width:100%;height:75vh;border:1px solid #d7ddec;margin-top:1rem}
 <p>One exam at a time · 4–6 hours a week. Adjust the target dates as you go.</p></div>
 <div><strong id="count">1 of 10 core certifications</strong><progress max="10" value="1" aria-label="Core certifications earned"></progress><p>AZ-900 earned in 2026</p></div>
 </section>
-<p class="note">Mark a certification completed when you earn it. Status is saved in this browser.</p>
+<p class="note">Choose a certification to see its study resources. Mark it completed when you earn it. Status is saved in this browser.</p>
 <p id="notice" role="status"></p>
 <section id="y2027"><h2>2027 · Build the engineering foundation</h2><p class="note">Target 5 total certifications. Practice PowerShell, Windows labs and Git alongside your studies.</p>
-<details class="card" data-code="CLF-C02">
-  <summary>CLF-C02 · AWS Certified Cloud Practitioner <small>Jan–Feb 2027 · 6–8 weeks remaining</small></summary>
+<details class="card" data-code="CLF-C02" open>
+  <summary><a href="index.html#aws">AWS Certified Cloud Practitioner · CLF-C02</a> <small>Jan–Feb 2027 · 6–8 weeks remaining</small></summary>
+  <div class="actions"><a class="link" href="index.html#aws" id="aws-course">Open AWS Exam Prep</a><small id="aws-progress"></small></div>
   <p>Cloud concepts, EC2, S3, IAM, VPC, security and billing. Build on Azure Fundamentals with a second cloud foundation.</p>
   <p><strong>Lab</strong> · Compare services and practice IAM and S3 in a sandbox.</p>
-  <div class="actions"><a class="link" href="index.html#aws">Open AWS Exam Prep</a><a class="link" href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html">Official exam guide</a></div>
+  <div class="actions"><a class="link" href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html">Official exam guide</a></div>
   <label>Certification status<select><option>Not started yet</option><option>In progress</option><option>Completed</option></select></label>
 </details>
 <details class="card" data-code="GH-900">
@@ -111,6 +112,19 @@ iframe{width:100%;height:75vh;border:1px solid #d7ddec;margin-top:1rem}
 <details class="card" id="document"><summary>Original four-page roadmap</summary></details>
 </main>
 <script>
+window.addEventListener('pageshow', () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('dgversal-clf-c02-v1'));
+    if (!saved?.read) return;
+    const studied = Object.values(saved.read).filter(Boolean).length;
+    const quizzes = Object.entries(saved.scores || {}).filter(([key, score]) => key !== 'final' && score).length;
+    document.querySelector('#aws-progress').textContent =
+      studied + ' sections studied · ' + quizzes + ' chapter and appendix quizzes complete';
+    document.querySelector('#aws-course').textContent =
+      saved.screen === 'quiz' ? (saved.attempts?.[saved.quiz]?.finished ? 'Review AWS quiz' : 'Resume AWS quiz') :
+      saved.screen === 'reading' ? 'Resume AWS reading' : 'Continue AWS Exam Prep';
+  } catch {}
+});
 const exams = document.querySelectorAll('[data-code]');
 function updateProgress() {
   let earned = 1;

@@ -195,7 +195,7 @@ function assessment(){
  const n=a.index,q=a.items[n],answer=a.answers[n];
  return nav+'<h1>'+title+versionLabel+'</h1><p class="sub">Question '+(n+1)+' of '+a.items.length+' · Answers saved in this browser</p><section class="card"><h2>'+esc(q.prompt)+'</h2>'+q.options.map((opt,k)=>'<button class="choice" data-clf="pick:'+k+'" '+(answer?'disabled':'')+'>'+esc(opt)+(answer===opt?' · Your answer':'')+'</button>').join('')+(answer?answerFeedback(q,answer)+button(n===a.items.length-1?'Finish and see score':'Next question','next','primary'):'')+'</section>';
 }
-function renderClf(){app.innerHTML='<p class="meta" style="margin-top:18px"><button data-view="path">My Path</button> / AWS exam prep</p>'+statusSelect('aws','AWS Exam Prep')+(state.screen==='reading'?reading():state.screen==='quiz'?assessment():overview())}
+function renderClf(){app.innerHTML='<p class="meta" style="margin-top:18px"><button data-view="path">My Path</button> / <a href="roadmap.html">Certification Roadmap</a> / AWS exam prep</p>'+statusSelect('aws','AWS Exam Prep')+(state.screen==='reading'?reading():state.screen==='quiz'?assessment():overview())}
 function handleClf(action){
  const [type,arg,section]=action.split(':'),i=state.chapter;
  if(type==='recap'){
