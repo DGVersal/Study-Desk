@@ -132,7 +132,7 @@ function groupedLessons(){
  for(const [index,lesson] of standaloneLessons()){
    add(lesson.track,lesson.title,'unit-'+index,btn('Open lesson','open-'+index));
  }
- add('Certifications','Certification Roadmap · 2027–2029 · AWS Cloud Practitioner first',null,'<a href="roadmap.html">Open roadmap</a>');
+ add('Certifications','Certification Roadmap · 2027–2029',null,'<a href="roadmap.html">Open roadmap</a>');
  add('Financial Development','2027 Personal Financial Development Plan',null,'<a href="finance.html">Open plan</a>');
  for(const item of s.customLessons){
    add(item.track,item.title,item.id,btn('Open lesson','custom-'+item.id));
