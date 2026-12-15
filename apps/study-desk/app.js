@@ -132,8 +132,7 @@ function groupedLessons(){
  for(const [index,lesson] of standaloneLessons()){
    add(lesson.track,lesson.title,'unit-'+index,btn('Open lesson','open-'+index));
  }
- add('AWS','AWS Exam Prep','aws','<button data-view="clf">Open course</button>');
- add('Certifications','Certification Roadmap · 2027–2029',null,'<a href="roadmap.html">Open roadmap</a>');
+ add('Certifications','Certification Roadmap · 2027–2029 · AWS Cloud Practitioner first',null,'<a href="roadmap.html">Open roadmap</a>');
  add('Financial Development','2027 Personal Financial Development Plan',null,'<a href="finance.html">Open plan</a>');
  for(const item of s.customLessons){
    add(item.track,item.title,item.id,btn('Open lesson','custom-'+item.id));
@@ -167,7 +166,7 @@ function dashboard(i,j){
  return `<div class="dashboard"><div class="desk-heading"><div><p class="tag">PERSONAL DASHBOARD</p><h1>Home</h1></div><time>${new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</time></div>
  <section class="focus-card"><div class="focus-copy"><p class="tag">CURRENT STUDY · ${awsFocus?'AWS CLF-C02':esc((custom?.track ?? unit.track).toUpperCase())}</p><h2>${esc(title)}</h2><p>${esc(detail)}</p>${awsFocus?'<button data-view="clf">Continue course</button>':btn('Open lesson',custom?'custom-'+custom.id:'open-'+i)}</div>
  <div class="cover-art" aria-hidden="true"><div class="sheet sheet-back"></div><div class="sheet sheet-mid"></div><div class="sheet sheet-top"><i></i><b>DG</b><span></span></div></div></section>
- <div class="widgets"><section class="widget exam"><p class="tag">CERTIFICATION</p><h2>AWS Exam Prep</h2><p class="sub">Cloud Practitioner · CLF-C02</p><div class="exam-metric"><strong>${studied}</strong><span>/ ${sections} sections studied</span></div><progress aria-label="AWS reading progress" max="${sections}" value="${studied}"></progress><p class="meta">${quizzes} of ${course.length} chapter and appendix quizzes complete</p><button data-view="clf">Open course</button></section>
+ <div class="widgets"><section class="widget exam"><p class="tag">CERTIFICATION</p><h2>Certification Roadmap</h2><p class="sub">AWS Cloud Practitioner · CLF-C02</p><div class="exam-metric"><strong>${studied}</strong><span>/ ${sections} sections studied</span></div><progress aria-label="AWS reading progress" max="${sections}" value="${studied}"></progress><p class="meta">${quizzes} of ${course.length} chapter and appendix quizzes complete</p><a href="roadmap.html">Open roadmap</a></section>
  <section class="widget labs"><p class="tag">PRACTICAL SKILLS</p><h2>Additional Studies</h2>${labRows}<button data-view="path">View My Path</button></section>
  <section class="widget notes"><div><p class="tag">STUDY JOURNAL · ${entries} ${entries===1?'ENTRY':'ENTRIES'}</p><h2>${recent?'Latest reflection':'Your field notes'}</h2><p class="excerpt">${recent?esc(recent.text):'Record what you tried, what worked, and what you want to investigate next.'}</p>${recent?'<small>'+esc(recent.lesson)+' · '+esc(recent.date)+'</small>':''}</div><button data-view="journal">${recent?'Open journal':'Write first entry'}</button></section></div></div>`;
 }
@@ -188,7 +187,6 @@ function render(){
      <section class="widget"><h2>Study sessions</h2><p>Choose a session size, revisit a concept, or save a question for later.</p><a href="preview.html#home/session">Open study tools</a></section>
      <section class="widget"><h2>Career Preparation</h2><p>Explore engineering roles, research companies, and practice interview questions.</p><a href="preview.html#career">Open Career Preparation</a></section>
      <section class="widget"><h2>Financial Development</h2><p>Follow your 2027 plan one reading, lesson, and weekly check-in at a time.</p><a href="finance.html">Open financial plan</a></section>
-     <section class="widget"><h2>Certification Roadmap</h2><p>Plan your exams and labs for 2027–2029.</p><a href="roadmap.html">Open roadmap</a></section>
    </div>`;
  if(view==='path')app.innerHTML='<h1>My Path</h1><p class="sub">Build on Windows support experience, then apply it to infrastructure and cloud.</p><section class="card"><h2>My Lessons</h2>'+lessonForm()+groupedLessons()+'</section><section class="card"><h2>Goals</h2><p>My goal is to move beyond IT support, grow my technical skills, and build a career in engineering.</p></section>';
  if(view==='lesson')app.innerHTML=(i===2?'<button data-view="clf">Back to AWS exam prep</button>':'<button data-view="path">Back to My Path</button>')+'<h1>'+u.title+'</h1><p class="sub">'+u.track+' · Section '+(j+1)+' of '+u.steps.length+'</p>'+statusSelect(u.course?'aws':'unit-'+i,u.course?'AWS Exam Prep':u.title)+'<section class="card"><h2>'+step[0]+'</h2><pre>'+esc(step[1])+'</pre><p>'+step[2]+'</p><h3>'+step[3]+'</h3>'+step[4].map((a,k)=>btn(a,'answer-'+k,'choice')).join('')+'<div aria-live="polite" class="feedback">'+(feedback||(done?'Check completed. '+step[6]:''))+'</div><div class="actions">'+(j?btn('Previous section','back'):'')+(done?btn(j===u.steps.length-1?'Reflect in journal':'Next section','next','primary'):'')+(i===2?'<button data-view="clf">Pause lesson</button>':'<button data-view="path">Pause lesson</button>')+'</div></section><section class="card"><h3>Study with AI</h3><p>Copy a prompt with this section and your progress to discuss it with your AI study partner.</p>'+btn('Copy study prompt','mentor')+'<div id="prompt"></div></section>';
@@ -240,5 +238,5 @@ document.addEventListener('click',async e=>{
  if(action==='export'){const md='# Study Journal\n\n'+s.entries.map(e=>'## '+e.date+' — '+e.lesson+'\n\n'+e.text).join('\n\n');const url=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));const a=document.createElement('a');a.href=url;a.download='study-journal.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
  if(action==='mentor'){const prompt='I am building infrastructure skills from Windows support experience. Study one section with me at my pace. My lesson is '+u.title+' and my current section is '+step[0]+'. Example: '+step[1]+'. My knowledge check: '+step[3]+'. I have completed '+progress(i)+' of '+u.steps.length+' checks in this lesson. Ask me to explain my reasoning and wait for my answer.';try{await navigator.clipboard.writeText(prompt);statusBox.textContent='Study prompt copied.'}catch{document.querySelector('#prompt').innerHTML='<pre>'+esc(prompt)+'</pre>'}}
 });
-if(view==='clf'){startLesson('aws');save()}
+if(view==='clf'){startLesson('aws');s.focus='aws';save()}
 render();
